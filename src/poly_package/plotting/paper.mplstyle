@@ -1,0 +1,24 @@
+# Style "paper": sizes for a printed figure at the real column width.
+# Use it with poly_package.plotting.use_style("paper").
+font.size: 8
+axes.labelsize: 9
+axes.titlesize: 9
+xtick.labelsize: 8
+ytick.labelsize: 8
+legend.fontsize: 7
+legend.frameon: False
+lines.linewidth: 1.2
+lines.markersize: 4
+axes.linewidth: 0.8
+xtick.major.width: 0.8
+ytick.major.width: 0.8
+xtick.minor.width: 0.6
+ytick.minor.width: 0.6
+xtick.direction: in
+ytick.direction: in
+xtick.top: True
+ytick.right: True
+savefig.dpi: 300
+savefig.bbox: tight
+pdf.fonttype: 42
+figure.constrained_layout.use: True

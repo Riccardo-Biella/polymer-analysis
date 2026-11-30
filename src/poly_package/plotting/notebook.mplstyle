@@ -1,0 +1,11 @@
+# Style "notebook": larger text for the screen.
+font.size: 11
+axes.labelsize: 12
+legend.fontsize: 9
+legend.frameon: False
+lines.linewidth: 1.5
+xtick.direction: in
+ytick.direction: in
+xtick.top: True
+ytick.right: True
+figure.constrained_layout.use: True

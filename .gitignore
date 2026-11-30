@@ -1,0 +1,32 @@
+.mypy_cache
+.pytest_cache
+.venv
+.codex
+.claude
+.agents
+
+/native/pyLP2R/build/
+/native/pyKWW/build/
+/tests/native/_artifacts/
+
+__pycache__/
+# Compiled modules: build them on each computer (see tests/BUILD.md)
+/src/poly_package/plugins/rheology/models/*.pyd
+/src/poly_package/plugins/rheology/models/*.so
+/native/pyLP2R/*.so
+
+*.Identifier
+
+# Data and results are not tracked
+/Data/
+/Results/
+Thumbs.db
+.ipynb_checkpoints/
+
+# Build outputs of the package
+*.egg-info/
+/build/
+
+# Results of the sample project, if you run it in place
+/examples/sample_project/analysis/
+/examples/sample_project/figures/

@@ -1,0 +1,3 @@
+# Keep the bytes of the sample data files. Git must not change their line endings:
+# the fingerprints of the sample results contain the SHA-1 of each file.
+examples/sample_project/data/** -text

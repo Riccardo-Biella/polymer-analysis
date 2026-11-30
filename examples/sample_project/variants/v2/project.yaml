@@ -1,0 +1,44 @@
+# Settings of the sample project, version v2. See README.md.
+# Differences from version main: rho (rheology), max_iterations (sample-maxwell-2)
+# and the new saved set v2-window.
+#
+# data_root is relative to this folder. All file paths are relative to data_root.
+data_root: data
+
+# A project plugin: it adds the step rheology.crossover.
+plugins:
+  - plugins/sample_steps.py
+
+# Rheology: the file templates use the "source_name" column of the measurements sheet.
+# The DSC rows give their file in the "file" column, so DSC has no templates.
+rheology:
+  mc_file: rheology/mc/{source_name}.tts
+  ttsf_file: rheology/mc/{source_name}.ttsf
+  raw_file: rheology/raw/{source_name}.txt
+  mc_format: RepTate
+  ttsf_format: RepTate
+  raw_format: RheoWin
+  rho: 1100.0                     # density for rheology.vgp_plateau [kg/m3]
+
+# Saved parameter sets. Use them with proj.run(step, params="<name>").
+# They are examples for these latexes. Do not use them for other materials without a check.
+params:
+  rheology.crs:
+    v2-window: {FreqEnd: 2, ns: 80}
+  rheology.fit:
+    sample-maxwell-2:              # two Maxwell elements on the CRS; start values from the data
+      model: [MaxwellElement, MaxwellElement]
+      target: CRS
+      compute_crs: false
+      max_iterations: 4000
+  dsc.import:
+    sample-import: {T_cutoff: 5, deriv_sigma: 75}
+  dsc.tg:
+    sample-Tg:                     # windows of the set latex-Tg in examples/latex/params.yaml
+      cycle: 2
+      T_window: [-40, 60]
+      base_before: [-40, -12]
+      base_after: [12, 40]
+
+plot_style: paper
+trash_days: 30

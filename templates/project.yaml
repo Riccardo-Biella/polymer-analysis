@@ -1,0 +1,35 @@
+# Settings of one project. Copy this file into the project folder and edit it.
+#
+# data_root: the folder with the instrument files.
+#            Use an absolute path, or a path relative to the project folder.
+data_root: C:/path/to/Data
+
+# One block for each technique.
+# - Keys that end with "_file" are file templates. A template can use
+#   {id}, {source_name} and {material}. The path is relative to data_root.
+#   A column with the same name in the measurements sheet replaces the template
+#   for one measurement.
+# - Other keys are parameter values for the steps of the technique
+#   (see poly_package.analysis_steps.help("<step>")).
+rheology:
+  mc_file: Rheology/MC_RepTate/{source_name}.tts
+  ttsf_file: Rheology/MC_RepTate/{source_name}.ttsf
+  mc_format: RepTate
+  ttsf_format: RepTate
+  raw_format: RheoWin
+
+# Extra plugins for this project (optional): module names, or paths of .py files or
+# package folders relative to the project folder. The plugins in poly_package/plugins/
+# (rheology, dsc and your own) always load. See docs/extending.md.
+# plugins:
+#   - plugins/my_technique.py
+
+plot_style: paper
+
+# Number of days that replaced results stay in analysis/_trash/.
+trash_days: 30
+
+# Saved parameter sets, by step and by name. Use them with proj.run(step, params="<name>").
+params:
+  rheology.crs:
+    strict-window: {FreqEnd: 3}

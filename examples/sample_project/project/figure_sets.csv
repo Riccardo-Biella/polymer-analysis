@@ -1,0 +1,4 @@
+figure,material,x_value,legend_label,order,x_label
+fig_particle_size,WB100-Mw500,100,100 nm,1,particle size [nm]
+fig_particle_size,WB150-Mw500,150,150 nm,2,particle size [nm]
+fig_particle_size,WB200-Mw400,200,200 nm,3,particle size [nm]

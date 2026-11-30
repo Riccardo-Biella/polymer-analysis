@@ -1,0 +1,61 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "poly_package"
+version = "0.1.0"
+description = "Analysis of polymer measurements: rheology, DSC and data-driven methods."
+readme = "README.md"
+license = "GPL-3.0-or-later"
+license-files = [
+    "LICENSE",
+    "src/poly_package/plugins/rheology/respect/LICENSE",
+    "native/pyLP2R/README.md",
+    "native/pyKWW/README.md",
+]
+authors = [{ name = "Riccardo Biella" }]
+keywords = ["rheology", "polymer", "master curve", "relaxation spectrum", "DSC", "latex"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Intended Audience :: Science/Research",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.13",
+    "Topic :: Scientific/Engineering :: Chemistry",
+    "Topic :: Scientific/Engineering :: Physics",
+]
+requires-python = ">=3.13"
+dependencies = [
+    "numpy",
+    "scipy",
+    "pandas",
+    "openpyxl",
+    "pyyaml",
+    "matplotlib",
+    "scikit-learn",
+]
+
+[project.urls]
+Repository = "https://github.com/Riccardo-Biella/Rheology_library"
+Documentation = "https://github.com/Riccardo-Biella/Rheology_library/tree/main/docs"
+
+[project.scripts]
+poly_package = "poly_package.cli:main"
+
+[project.optional-dependencies]
+test = ["pytest"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+poly_package = ["**/*.pyd", "**/*.so", "**/*.mplstyle"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+markers = [
+    "slow: long tests; skip them with -m \"not slow\"",
+    "native: tests that compare pyLP2R with the LP2R.exe program",
+    "pipeline: tests on the sample project (about 1 min); skip them with -m \"not pipeline\"",
+]
