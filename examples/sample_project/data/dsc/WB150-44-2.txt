@@ -1,6 +1,6 @@
 Filename	WB150-44-2
-Instrument name	DSC2A-01179 (192.168.1.2)
-Operator	Riccardo
+Instrument name	DSC2A
+Operator	
 rundate	1-3-2025
 Sample name	WB150-44-2
 proceduresegments	Equilibrate -30,0000 °C; Ramp 10,00 °C/min to 120,000 °C; Ramp 10,00 °C/min to -50,0000 °C; Ramp 10,00 °C/min to 120,000 °C
